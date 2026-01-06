@@ -1,1 +1,998 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VERITAS AuditMKT | Marketing & Agency Audit</title>
+  <meta name="description" content="VERITAS AuditMKT: auditoría independiente de marketing y agencias. Revisión de reportes, KPIs, fees y promesas vs resultados. Entrega en 48 horas." />
+  <meta name="theme-color" content="#0b0d10" />
+
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --panel:#0f1318;
+      --panel2:#0c1014;
+      --text:#e9eef5;
+      --muted:#a7b2c3;
+      --muted2:#7f8aa1;
+      --line:rgba(255,255,255,.08);
+      --line2:rgba(255,255,255,.14);
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --accent:#8b5cf6;
+      --accent2:#22d3ee;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 12% -8%, rgba(139,92,246,.25), transparent 60%),
+        radial-gradient(900px 520px at 88% 10%, rgba(34,211,238,.18), transparent 55%),
+        radial-gradient(900px 520px at 50% 120%, rgba(34,211,238,.10), transparent 60%),
+        linear-gradient(180deg, #07090c, var(--bg) 35%, #07090c);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px 18px 64px;}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,13,16,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .navin{max-width:var(--max); margin:0 auto; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .brand{
+      display:flex; align-items:center; gap:10px; letter-spacing:.3px;
+      user-select:none;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.35), transparent 55%),
+        linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,211,238,.85));
+      box-shadow: 0 10px 26px rgba(139,92,246,.18);
+      border:1px solid rgba(255,255,255,.20);
+    }
+    .brand b{font-weight:900; letter-spacing:.6px}
+    .brand small{color:var(--muted); font-family:var(--mono); font-size:12px}
+
+    .navlinks{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color: var(--muted);
+      text-decoration:none;
+      font-size:13px;
+      transition:transform .12s ease, border-color .12s ease, background .12s ease, color .12s ease;
+    }
+    .chip:hover{transform:translateY(-1px); border-color:var(--line2); background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      padding:11px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+      background:
+        radial-gradient(600px 180px at 30% 0%, rgba(139,92,246,.35), transparent 60%),
+        linear-gradient(135deg, rgba(139,92,246,.85), rgba(34,211,238,.72));
+      color:#071017;
+      font-weight:900;
+      text-decoration:none;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      transition: transform .12s ease, filter .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); filter:saturate(1.08)}
+    .btn.secondary{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-color: var(--line2);
+      box-shadow:none;
+      font-weight:800;
+    }
+
+    .hero{padding:44px 0 28px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr; }
+    }
+
+    .card{
+      border-radius: var(--radius2);
+      background:
+        radial-gradient(800px 220px at 20% 0%, rgba(139,92,246,.16), transparent 60%),
+        radial-gradient(600px 220px at 80% 10%, rgba(34,211,238,.12), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardin{padding:22px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size:13px;
+      font-family: var(--mono);
+    }
+    .kdot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(139,92,246,.16);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: 44px;
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:36px}
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 64ch;
+    }
+    .bullets{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .bullets li{
+      display:flex; gap:10px; align-items:flex-start;
+      color: var(--text);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .tick{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(52,211,153,.12);
+      border: 1px solid rgba(52,211,153,.35);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      margin-top:2px;
+      font-family:var(--mono);
+      color: var(--good);
+      font-size:12px;
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; align-items:center}
+    .fine{color:var(--muted2); font-size:12px; line-height:1.5; margin-top:12px}
+    .fine code{font-family:var(--mono); background:rgba(255,255,255,.06); padding:2px 6px; border-radius:8px; border:1px solid var(--line)}
+
+    .side{display:flex; flex-direction:column; gap:12px;}
+    .mini{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      padding:16px;
+    }
+    .mini h3{margin:0 0 8px; font-size:15px; letter-spacing:.2px}
+    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.6}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--mono);
+      font-size:12px;
+      color: var(--muted);
+      margin-top:10px;
+      padding:7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+    }
+    .pill{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:5px 9px;
+      border-radius:999px;
+      border:1px solid var(--line2);
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+      white-space:nowrap;
+    }
+
+    section{padding:18px 0}
+    .sectionTitle{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:12px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing: -0.2px;
+    }
+    .sectionTitle span{
+      color: var(--muted2);
+      font-family: var(--mono);
+      font-size:12px;
+    }
+
+    .panel{
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+      padding:18px;
+    }
+
+    .cols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .cols{grid-template-columns:1fr}
+    }
+
+    .list{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .list li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+    }
+    .icon{
+      width:28px; height:28px; border-radius:12px;
+      border:1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      display:grid; place-items:center;
+      color: var(--muted);
+      font-family: var(--mono);
+      flex:0 0 auto;
+    }
+    .list b{display:block; font-size:13px}
+    .list p{margin:2px 0 0; color:var(--muted); font-size:13px; line-height:1.5}
+
+    .checks{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .check{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .check:hover{transform:translateY(-1px); border-color:var(--line2); background:rgba(255,255,255,.045)}
+    .check input{margin-top:3px; transform:scale(1.15)}
+    .check span{font-size:13px; line-height:1.5; color:var(--text)}
+    .meter{
+      margin-top:12px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+    }
+    .bar{
+      height:12px;
+      width:0%;
+      background: linear-gradient(90deg, rgba(139,92,246,.95), rgba(34,211,238,.85));
+      transition: width .18s ease;
+    }
+    .verdict{
+      margin-top:12px;
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .verdict .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--mono);
+      font-size:12px;
+      padding:7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .tag .dot{width:8px; height:8px; border-radius:999px; background: var(--muted2)}
+    .verdict h3{margin:10px 0 6px; font-size:15px}
+    .verdict p{margin:0; color:var(--muted); font-size:13px; line-height:1.6}
+
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:10px;
+    }
+    @media (max-width: 860px){
+      .pricing{grid-template-columns:1fr}
+    }
+    .priceCard{
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background:
+        radial-gradient(700px 200px at 30% 0%, rgba(139,92,246,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .priceCard h3{margin:0; font-size:16px}
+    .price{
+      margin:10px 0 8px;
+      font-size:28px;
+      letter-spacing:-.4px;
+      font-weight:900;
+    }
+    .price small{font-size:12px; color:var(--muted); font-family:var(--mono); font-weight:700}
+    .priceCard ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.65}
+    .ribbon{
+      position:absolute; top:14px; right:14px;
+      padding:7px 10px;
+      border-radius:999px;
+      font-family:var(--mono);
+      font-size:12px;
+      border:1px solid rgba(34,211,238,.35);
+      background: rgba(34,211,238,.10);
+      color: #baf7ff;
+    }
+
+    form{
+      margin-top:10px;
+      display:grid;
+      gap:10px;
+    }
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width: 640px){ .row{grid-template-columns:1fr} }
+    label{font-size:12px; color:var(--muted2); font-family:var(--mono)}
+    input[type="text"], input[type="email"], textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+      transition: border-color .12s ease, background .12s ease;
+    }
+    textarea{min-height: 92px; resize: vertical}
+    input:focus, textarea:focus, select:focus{border-color: rgba(34,211,238,.35); background: rgba(255,255,255,.04)}
+    .hint{color:var(--muted); font-size:12px; line-height:1.5}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:6px}
+    .ghost{
+      padding:11px 14px;
+      border-radius:999px;
+      border:1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-weight:900;
+      text-decoration:none;
+      cursor:pointer;
+    }
+
+    .footer{
+      margin-top:30px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      color:var(--muted2);
+      font-size:12px;
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .toast{
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20,24,30,.92);
+      border:1px solid var(--line2);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .16s ease, transform .16s ease;
+      z-index: 50;
+      max-width: min(620px, calc(100vw - 24px));
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="navin">
+      <div class="brand" aria-label="Marca">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>VERITAS AuditMKT</b><br/>
+          <small>Marketing & Agency Audit</small>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a class="chip" href="#como">Cómo funciona</a>
+        <a class="chip" href="#que">Qué reviso</a>
+        <a class="chip" href="#precio">Precio</a>
+        <a class="btn" href="#contacto" id="navCta">Quiero la verdad</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" id="inicio">
+      <div class="grid">
+        <div class="card">
+          <div class="cardin">
+            <div class="kicker"><span class="kdot" aria-hidden="true"></span><span>Sin conflicto de interés. Sin ejecución. Sin adornos.</span></div>
+            <h1>¿Tu agencia te está viendo la cara?</h1>
+            <p class="sub">
+              Te lo digo en <b>75 minutos</b>.
+              Reviso reportes, KPIs, estructura de fees y promesas vs resultados.
+              Si todo está bien, te lo confirmo. Si no, también.
+            </p>
+
+            <ul class="bullets">
+              <li><span class="tick">✓</span><span><b>Entrega en 48 horas:</b> veredicto claro + recomendaciones de qué exigir.</span></li>
+              <li><span class="tick">✓</span><span><b>No pido accesos:</b> no entro a tus cuentas, no opero campañas, no “me quedo” de agencia.</span></li>
+              <li><span class="tick">✓</span><span><b>Te llevas munición:</b> preguntas incómodas para tu próxima junta y un plan de conversación.</span></li>
+            </ul>
+
+            <div class="ctaRow">
+              <a class="btn" href="#contacto">Agendar auditoría</a>
+              <a class="btn secondary" id="waTop" href="#">WhatsApp directo</a>
+              <a class="btn secondary" href="mailto:rovalle8@gmail.com?subject=VERITAS%20AuditMKT%20%E2%80%94%20Marketing%20%26%20Agency%20Audit&body=Hola%2C%20quiero%20agendar%20una%20auditor%C3%ADa%20con%20VERITAS%20AuditMKT.%20Ya%20tengo%20mis%20reportes%20listos.">Mail</a>
+            </div>
+
+            <p class="fine">
+              <code>Regla de oro</code> Esto no es para pelear con tu agencia. Es para saber si la conversación es justa.
+            </p>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="mini">
+            <h3>Para quién sí</h3>
+            <p>Pagas agencia y algo no cuadra: reportes bonitos, decisiones nulas.</p>
+            <div class="badge"><span class="pill">Dueños</span><span class="pill">Founders</span><span class="pill">Marketing</span></div>
+          </div>
+
+          <div class="mini">
+            <h3>Para quién no</h3>
+            <p>Si buscas que yo ejecute, optimice, diseñe o me vuelva tu agencia “de respaldo”.</p>
+            <div class="badge"><span class="pill">No ejecución</span><span class="pill">No mensualidad</span></div>
+          </div>
+
+          <div class="mini">
+            <h3>Tiempo y alcance</h3>
+            <p><b>60 min</b> de análisis + <b>15 min</b> de feedback. Entregable breve, accionable.</p>
+            <div class="badge"><span class="pill">48h</span><span class="pill">1–2 págs</span><span class="pill">Claro</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selfcheck">
+      <div class="sectionTitle">
+        <h2>Autoevaluación express</h2>
+        <span>4 checks. 10 segundos.</span>
+      </div>
+
+      <div class="panel">
+        <div class="cols">
+          <div>
+            <p class="sub" style="max-width: 70ch; margin: 0;">
+              Marca lo que te suene familiar. No es examen, es detector de humo.
+            </p>
+
+            <div class="checks" id="checks">
+              <label class="check">
+                <input type="checkbox" class="chk" />
+                <span>Los reportes tienen muchas gráficas, pero no responden “¿qué hago ahora?”</span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" class="chk" />
+                <span>Te hablan de CTR, impresiones y alcance, pero no de negocio (leads, CAC, ventas, margen).</span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" class="chk" />
+                <span>No tienes claro qué incluye el fee, qué no incluye y por qué cuesta eso.</span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" class="chk" />
+                <span>La estrategia cambia cada mes, pero la explicación siempre suena “técnica” y poco concreta.</span>
+              </label>
+            </div>
+
+            <div class="meter" aria-label="Medidor">
+              <div class="bar" id="bar"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="verdict" id="verdictBox">
+              <div class="tag" id="tag">
+                <span class="dot" id="dot"></span>
+                <span id="tagText">Sin señales suficientes</span>
+              </div>
+              <h3 id="verdictTitle">Por ahora, no parece urgente.</h3>
+              <p id="verdictText">Si tienes dudas puntuales, aun así podemos revisarlo. A veces el problema no es fraude, es falta de claridad.</p>
+
+              <div class="ctaRow" style="margin-top: 12px;">
+                <a class="btn secondary" href="#contacto">Hablarlo 15 min</a>
+                <a class="btn" href="#contacto">Quiero el veredicto</a>
+              </div>
+
+              <p class="fine" style="margin-top: 12px;">
+                Tip: con 2 o más checks, normalmente ya hay ruido suficiente para auditar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="que">
+      <div class="sectionTitle">
+        <h2>Qué reviso (sin pedir accesos)</h2>
+        <span>porque tu tiempo vale</span>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <ul class="list">
+            <li>
+              <div class="icon">R</div>
+              <div>
+                <b>Reportes</b>
+                <p>Qué dicen, qué no dicen, y si ayudan a decidir algo real.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">K</div>
+              <div>
+                <b>KPIs</b>
+                <p>KPIs que mueven negocio vs KPIs maquillaje (bonitos, inútiles).</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">$</div>
+              <div>
+                <b>Fees y alcance</b>
+                <p>Si el fee está justificado, si hay duplicidad y si el alcance es honesto.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">P</div>
+              <div>
+                <b>Promesas vs resultados</b>
+                <p>Qué se prometió, qué se entregó, y qué debería estar pasando.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="sectionTitle" style="margin:0">
+            <h2>Lo que NO hago</h2>
+            <span>para que no haya confusión</span>
+          </div>
+
+          <ul class="list">
+            <li>
+              <div class="icon" style="color:var(--bad)">X</div>
+              <div>
+                <b>No ejecuto campañas</b>
+                <p>No entro a Ads Manager, no optimizo, no “muevo botones”.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon" style="color:var(--bad)">X</div>
+              <div>
+                <b>No sustituyo a tu agencia</b>
+                <p>Esto es una evaluación puntual. No mensualidad, no retainer.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon" style="color:var(--bad)">X</div>
+              <div>
+                <b>No pido credenciales</b>
+                <p>Me baso en lo que te reportan. Si está mal ahí, es señal.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="fine">
+            Si después necesitas que alguien ejecute, te dejo claro qué pedir y cómo evaluarlo. Fin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como">
+      <div class="sectionTitle">
+        <h2>Cómo funciona</h2>
+        <span>simple y medible</span>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <ul class="list">
+            <li>
+              <div class="icon">1</div>
+              <div>
+                <b>Me mandas lo necesario</b>
+                <p>Último reporte mensual + KPIs clave + fee + objetivo.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">2</div>
+              <div>
+                <b>Analizo (60 min)</b>
+                <p>Busco inconsistencias, métricas infladas, y huecos de negocio.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">3</div>
+              <div>
+                <b>Feedback (15 min)</b>
+                <p>Te doy veredicto + qué exigir en tu próxima junta.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="sectionTitle" style="margin:0">
+            <h2>Qué le pido al cliente</h2>
+            <span>sin esto no se agenda</span>
+          </div>
+
+          <ul class="list">
+            <li>
+              <div class="icon">📄</div>
+              <div>
+                <b>Reportes</b>
+                <p>PDF/PPT o link a Drive del último mes (y si hay, del trimestre).</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">🎯</div>
+              <div>
+                <b>Objetivo en 1 párrafo</b>
+                <p>Qué esperabas al contratar: leads, ventas, awareness, etc.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">💸</div>
+              <div>
+                <b>Fee y alcance</b>
+                <p>Cuánto pagas y qué incluye “según te lo vendieron”.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">🧠</div>
+              <div>
+                <b>Tu sospecha</b>
+                <p>Qué te hace pensar que algo no cuadra. Esto guía el análisis.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="fine">
+            Pro tip: si tu agencia no puede explicar el fee y el objetivo en lenguaje humano, ya hay señal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="precio">
+      <div class="sectionTitle">
+        <h2>Precio</h2>
+        <span>sin sorpresas</span>
+      </div>
+
+      <div class="pricing">
+        <div class="priceCard">
+          <h3>Base</h3>
+          <div class="price">$3,500 <small>MXN</small></div>
+          <div class="hint">Revisión completa + feedback 15 min + entregable breve.</div>
+          <ul>
+            <li>Veredicto claro: 🟢 / 🟡 / 🔴</li>
+            <li>Qué exigir a tu agencia</li>
+            <li>Red flags detectadas</li>
+            <li>Entrega en máximo 48 horas</li>
+          </ul>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn" href="#contacto">Agendar Base</a>
+            <a class="ghost" id="waBase" href="#">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="priceCard">
+          <div class="ribbon">Recomendado</div>
+          <h3>Pro</h3>
+          <div class="price">$5,000 <small>MXN</small></div>
+          <div class="hint">Todo lo de Base + guía de conversación y renegociación.</div>
+          <ul>
+            <li>Qué pedir en el siguiente reporte (plantilla de preguntas)</li>
+            <li>Cómo renegociar fee y alcance</li>
+            <li>Qué cambiar sin “tirar todo”</li>
+            <li>Entrega en máximo 48 horas</li>
+          </ul>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn" href="#contacto">Agendar Pro</a>
+            <a class="ghost" id="waPro" href="#">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="fine">
+        <code>Nota</code> Si en la auditoría concluyo que todo está bien, también lo digo. No busco drama, busco claridad.
+      </p>
+    </section>
+
+    <section id="contacto">
+      <div class="sectionTitle">
+        <h2>Contacto</h2>
+        <span>manda info y listo</span>
+      </div>
+
+      <div class="panel">
+        <p class="sub" style="margin:0; max-width:80ch">
+          Llena esto rápido y te genero el mensaje listo para WhatsApp o correo.
+        </p>
+
+        <form id="leadForm">
+          <div class="row">
+            <div>
+              <label for="name">Nombre</label>
+              <input id="name" type="text" placeholder="Tu nombre" autocomplete="name" />
+            </div>
+            <div>
+              <label for="company">Negocio / Empresa</label>
+              <input id="company" type="text" placeholder="Nombre de tu negocio (opcional)" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="channel">Canales activos</label>
+              <select id="channel">
+                <option value="Meta Ads">Meta Ads</option>
+                <option value="Google Ads">Google Ads</option>
+                <option value="Meta + Google">Meta + Google</option>
+                <option value="TikTok Ads">TikTok Ads</option>
+                <option value="Mixto">Mixto (varios)</option>
+                <option value="No sé / No me queda claro">No sé / No me queda claro</option>
+              </select>
+            </div>
+            <div>
+              <label for="tier">Paquete</label>
+              <select id="tier">
+                <option value="Base ($3,500 MXN)">Base ($3,500 MXN)</option>
+                <option value="Pro ($5,000 MXN)">Pro ($5,000 MXN)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="suspicion">Qué te hace sospechar</label>
+            <textarea id="suspicion" placeholder="Ej: reportes bonitos pero no veo ventas, no entiendo el fee, cambian estrategia cada mes…"></textarea>
+            <div class="hint">Tip: mientras más concreto, más filoso el veredicto.</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="fee">Fee mensual aproximado</label>
+              <input id="fee" type="text" placeholder="Ej: 15,000 MXN" />
+            </div>
+            <div>
+              <label for="reports">Link a reportes (Drive / Dropbox)</label>
+              <input id="reports" type="text" placeholder="Pega el link (opcional, puedes mandarlo luego)" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="button" id="buildWa">Abrir WhatsApp con mensaje</button>
+            <button class="ghost" type="button" id="buildMail">Abrir correo con mensaje</button>
+            <button class="ghost" type="button" id="copyMsg">Copiar mensaje</button>
+          </div>
+
+          <p class="fine">
+            Contacto directo: <b>449 155 5054</b> · <b><a href="mailto:rovalle8@gmail.com">rovalle8@gmail.com</a></b>
+          </p>
+        </form>
+      </div>
+
+      <div class="footer">
+        <div>© <span id="year"></span> VERITAS AuditMKT</div>
+        <div style="font-family:var(--mono);">Decisiones con verdad, no con PowerPoints bonitos.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Config
+    const PHONE_E164 = "524491555054"; // +52 449 155 5054
+    const EMAIL = "rovalle8@gmail.com";
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const el = document.querySelector(href);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // WhatsApp helpers
+    function waLink(message){
+      const txt = encodeURIComponent(message);
+      return `https://wa.me/${PHONE_E164}?text=${txt}`;
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+    }
+
+    // Top CTA links
+    const topMsg = "Hola, quiero agendar una auditoría con VERITAS AuditMKT. Ya tengo mis reportes listos. ¿Cómo seguimos?";
+    document.getElementById('waTop').href = waLink(topMsg);
+    document.getElementById('waBase').href = waLink("Hola, quiero agendar una auditoría con VERITAS AuditMKT (Base). Ya tengo mis reportes listos.");
+    document.getElementById('waPro').href  = waLink("Hola, quiero agendar una auditoría con VERITAS AuditMKT (Pro). Ya tengo mis reportes listos.");
+
+    // Self-check logic
+    const checks = Array.from(document.querySelectorAll('.chk'));
+    const bar = document.getElementById('bar');
+    const tagText = document.getElementById('tagText');
+    const dot = document.getElementById('dot');
+    const verdictTitle = document.getElementById('verdictTitle');
+    const verdictText = document.getElementById('verdictText');
+
+    function setVerdict(count){
+      const pct = Math.round((count / checks.length) * 100);
+      bar.style.width = pct + "%";
+
+      if(count <= 1){
+        tagText.textContent = "Sin señales suficientes";
+        dot.style.background = "rgba(127,138,161,1)";
+        verdictTitle.textContent = "Por ahora, no parece urgente.";
+        verdictText.textContent = "Si tienes dudas puntuales, aun así podemos revisarlo. A veces el problema no es fraude, es falta de claridad.";
+      } else if(count === 2){
+        tagText.textContent = "Hay humo";
+        dot.style.background = "rgba(251,191,36,1)";
+        verdictTitle.textContent = "Vale la pena auditar.";
+        verdictText.textContent = "Con 2 señales ya suele haber métricas maquillaje o falta de definición de objetivo. La auditoría te da claridad y guión de conversación.";
+      } else {
+        tagText.textContent = "Alta probabilidad de bullshit";
+        dot.style.background = "rgba(251,113,133,1)";
+        verdictTitle.textContent = "Aquí sí huele raro.";
+        verdictText.textContent = "Cuando hay 3 o 4 señales, normalmente hay: reportes bonitos, objetivos flojos o fee mal justificado. Mejor saberlo rápido.";
+      }
+    }
+
+    function countChecks(){
+      return checks.reduce((acc, c) => acc + (c.checked ? 1 : 0), 0);
+    }
+
+    checks.forEach(c => c.addEventListener('change', () => setVerdict(countChecks())));
+    setVerdict(0);
+
+    // Lead form: build message
+    const name = document.getElementById('name');
+    const company = document.getElementById('company');
+    const channel = document.getElementById('channel');
+    const tier = document.getElementById('tier');
+    const suspicion = document.getElementById('suspicion');
+    const fee = document.getElementById('fee');
+    const reports = document.getElementById('reports');
+
+    function buildMessage(){
+      const nm = (name.value || "").trim();
+      const co = (company.value || "").trim();
+      const ch = (channel.value || "").trim();
+      const tr = (tier.value || "").trim();
+      const su = (suspicion.value || "").trim();
+      const fe = (fee.value || "").trim();
+      const rp = (reports.value || "").trim();
+
+      const intro = nm ? `Hola, soy ${nm}.` : `Hola.`;
+      const biz = co ? ` Negocio/empresa: ${co}.` : "";
+      const suspect = su ? `\n\nQué me hace sospechar:\n- ${su}` : `\n\nQué me hace sospechar:\n- (lo explico en la llamada)`;
+      const feeLine = fe ? `\n\nFee mensual aprox:\n- ${fe}` : "";
+      const repLine = rp ? `\n\nLink a reportes:\n- ${rp}` : `\n\nLink a reportes:\n- (los comparto después)`;
+
+      const quick = countChecks();
+      const checkLine = `\n\nAutoevaluación (marqué ${quick}/${checks.length} señales).`;
+
+      return `${intro}${biz}\n\nQuiero la auditoría de VERITAS AuditMKT.\nPaquete: ${tr}\nCanales: ${ch}${checkLine}${suspect}${feeLine}${repLine}\n\n¿Me confirmas siguientes pasos y forma de pago?`;
+    }
+
+    // Buttons
+    document.getElementById('buildWa').addEventListener('click', () => {
+      const msg = buildMessage();
+      window.open(waLink(msg), "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById('buildMail').addEventListener('click', () => {
+      const msg = buildMessage();
+      const subject = encodeURIComponent("VERITAS AuditMKT — Auditoría de marketing");
+      const body = encodeURIComponent(msg);
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('copyMsg').addEventListener('click', async () => {
+      const msg = buildMessage();
+      try{
+        await navigator.clipboard.writeText(msg);
+        showToast("Mensaje copiado ✅");
+      } catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast("Mensaje copiado ✅");
+      }
+    });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
 
